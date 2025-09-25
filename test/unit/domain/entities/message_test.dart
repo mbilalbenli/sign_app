@@ -6,9 +6,9 @@ void main() {
   group('Message Entity', () {
     test('should create Message with default values', () {
       // Arrange & Act
-      final message = Message(
+      const message = Message(
         text: 'Hello World',
-        fontSize: 24.0,
+        fontSize: 24,
         isFitToScreen: false,
         foregroundColor: Colors.black,
         backgroundColor: Colors.white,
@@ -17,7 +17,7 @@ void main() {
 
       // Assert
       expect(message.text, 'Hello World');
-      expect(message.fontSize, 24.0);
+      expect(message.fontSize, 24);
       expect(message.isFitToScreen, false);
       expect(message.foregroundColor, Colors.black);
       expect(message.backgroundColor, Colors.white);
@@ -26,9 +26,9 @@ void main() {
 
     test('should create Message with fit to screen option', () {
       // Arrange & Act
-      final message = Message(
+      const message = Message(
         text: 'Big Text',
-        fontSize: 100.0,
+        fontSize: 100,
         isFitToScreen: true,
         foregroundColor: Colors.red,
         backgroundColor: Colors.blue,
@@ -43,27 +43,27 @@ void main() {
 
     test('should support equality comparison', () {
       // Arrange
-      final message1 = Message(
+      const message1 = Message(
         text: 'Test',
-        fontSize: 20.0,
+        fontSize: 20,
         isFitToScreen: false,
         foregroundColor: Colors.black,
         backgroundColor: Colors.white,
         alignment: TextAlign.left,
       );
 
-      final message2 = Message(
+      const message2 = Message(
         text: 'Test',
-        fontSize: 20.0,
+        fontSize: 20,
         isFitToScreen: false,
         foregroundColor: Colors.black,
         backgroundColor: Colors.white,
         alignment: TextAlign.left,
       );
 
-      final message3 = Message(
+      const message3 = Message(
         text: 'Different',
-        fontSize: 20.0,
+        fontSize: 20,
         isFitToScreen: false,
         foregroundColor: Colors.black,
         backgroundColor: Colors.white,
@@ -77,9 +77,9 @@ void main() {
 
     test('should create copy with updated values', () {
       // Arrange
-      final original = Message(
+      const original = Message(
         text: 'Original',
-        fontSize: 20.0,
+        fontSize: 20,
         isFitToScreen: false,
         foregroundColor: Colors.black,
         backgroundColor: Colors.white,
@@ -89,21 +89,21 @@ void main() {
       // Act
       final updated = original.copyWith(
         text: 'Updated',
-        fontSize: 30.0,
+        fontSize: 30,
       );
 
       // Assert
       expect(updated.text, 'Updated');
-      expect(updated.fontSize, 30.0);
+      expect(updated.fontSize, 30);
       expect(updated.isFitToScreen, original.isFitToScreen);
       expect(updated.foregroundColor, original.foregroundColor);
     });
 
     test('should validate minimum font size', () {
       // Arrange & Act
-      final message = Message(
+      const message = Message(
         text: 'Test',
-        fontSize: 12.0, // Minimum allowed
+        fontSize: 12, // Minimum allowed
         isFitToScreen: false,
         foregroundColor: Colors.black,
         backgroundColor: Colors.white,
@@ -111,14 +111,14 @@ void main() {
       );
 
       // Assert
-      expect(message.fontSize, greaterThanOrEqualTo(12.0));
+      expect(message.fontSize, greaterThanOrEqualTo(12));
     });
 
     test('should support emoji in text', () {
       // Arrange & Act
-      final message = Message(
+      const message = Message(
         text: 'Hello 👋 World 🌍',
-        fontSize: 24.0,
+        fontSize: 24,
         isFitToScreen: false,
         foregroundColor: Colors.black,
         backgroundColor: Colors.white,

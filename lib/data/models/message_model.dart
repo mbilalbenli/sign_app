@@ -21,6 +21,18 @@ class MessageModel with _$MessageModel {
   factory MessageModel.fromJson(Map<String, dynamic> json) =>
       _$MessageModelFromJson(json);
 
+  // Convert from domain entity
+  factory MessageModel.fromEntity(Message message) {
+    return MessageModel(
+      text: message.text,
+      fontSize: message.fontSize,
+      isFitToScreen: message.isFitToScreen,
+      foregroundColor: message.foregroundColor.toARGB32(),
+      backgroundColor: message.backgroundColor.toARGB32(),
+      alignment: message.alignment == TextAlign.center ? 'center' : 'left',
+    );
+  }
+
   // Convert to domain entity
   Message toEntity() {
     return Message(
@@ -30,18 +42,6 @@ class MessageModel with _$MessageModel {
       foregroundColor: Color(foregroundColor),
       backgroundColor: Color(backgroundColor),
       alignment: alignment == 'center' ? TextAlign.center : TextAlign.left,
-    );
-  }
-
-  // Convert from domain entity
-  factory MessageModel.fromEntity(Message message) {
-    return MessageModel(
-      text: message.text,
-      fontSize: message.fontSize,
-      isFitToScreen: message.isFitToScreen,
-      foregroundColor: message.foregroundColor.value,
-      backgroundColor: message.backgroundColor.value,
-      alignment: message.alignment == TextAlign.center ? 'center' : 'left',
     );
   }
 }

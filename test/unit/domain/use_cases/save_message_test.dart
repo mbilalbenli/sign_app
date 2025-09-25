@@ -19,9 +19,9 @@ void main() {
   });
 
   group('SaveMessage Use Case', () {
-    final testMessage = Message(
+    const testMessage = Message(
       text: 'Test Message',
-      fontSize: 24.0,
+      fontSize: 24,
       isFitToScreen: false,
       foregroundColor: Colors.black,
       backgroundColor: Colors.white,
@@ -44,9 +44,9 @@ void main() {
 
     test('should return failure when repository fails', () async {
       // Arrange
-      final failure = StorageFailure('Failed to save');
+      const failure = StorageFailure('Failed to save');
       when(() => mockRepository.saveMessage(testMessage))
-          .thenAnswer((_) async => Left(failure));
+          .thenAnswer((_) async => const Left(failure));
 
       // Act
       final result = await useCase(testMessage);
@@ -61,9 +61,9 @@ void main() {
 
     test('should handle empty text message', () async {
       // Arrange
-      final emptyMessage = Message(
+      const emptyMessage = Message(
         text: '',
-        fontSize: 24.0,
+        fontSize: 24,
         isFitToScreen: false,
         foregroundColor: Colors.black,
         backgroundColor: Colors.white,
@@ -83,9 +83,9 @@ void main() {
 
     test('should handle message with emoji', () async {
       // Arrange
-      final emojiMessage = Message(
+      const emojiMessage = Message(
         text: 'Hello 👋 World 🌍',
-        fontSize: 24.0,
+        fontSize: 24,
         isFitToScreen: false,
         foregroundColor: Colors.black,
         backgroundColor: Colors.white,
@@ -105,9 +105,9 @@ void main() {
 
     test('should handle message with fit to screen enabled', () async {
       // Arrange
-      final fitMessage = Message(
+      const fitMessage = Message(
         text: 'Big Text',
-        fontSize: 100.0,
+        fontSize: 100,
         isFitToScreen: true,
         foregroundColor: Colors.red,
         backgroundColor: Colors.blue,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sign_app/presentation/widgets/atoms/custom_text_field.dart';
 
@@ -10,13 +11,19 @@ void main() {
 
       // Act
       await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: CustomTextField(
-              initialText: initialText,
-              onChanged: (_) {},
-            ),
-          ),
+        ScreenUtilInit(
+          designSize: const Size(375, 812),
+          minTextAdapt: true,
+          builder: (context, child) {
+            return MaterialApp(
+              home: Scaffold(
+                body: CustomTextField(
+                  initialText: initialText,
+                  onChanged: (_) {},
+                ),
+              ),
+            );
+          },
         ),
       );
 

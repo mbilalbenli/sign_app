@@ -17,9 +17,9 @@ void main() {
   });
 
   group('MessageRepository', () {
-    final testMessage = Message(
+    const testMessage = Message(
       text: 'Test Message',
-      fontSize: 24.0,
+      fontSize: 24,
       isFitToScreen: false,
       foregroundColor: Colors.black,
       backgroundColor: Colors.white,
@@ -29,7 +29,7 @@ void main() {
     test('loadLastMessage should return Right(Message) when successful', () async {
       // Arrange
       when(() => repository.loadLastMessage())
-          .thenAnswer((_) async => Right(testMessage));
+          .thenAnswer((_) async => const Right(testMessage));
 
       // Act
       final result = await repository.loadLastMessage();
@@ -61,9 +61,9 @@ void main() {
 
     test('loadLastMessage should return Left(Failure) when error occurs', () async {
       // Arrange
-      final failure = StorageFailure('Failed to load message');
+      const failure = StorageFailure('Failed to load message');
       when(() => repository.loadLastMessage())
-          .thenAnswer((_) async => Left(failure));
+          .thenAnswer((_) async => const Left(failure));
 
       // Act
       final result = await repository.loadLastMessage();
@@ -91,9 +91,9 @@ void main() {
 
     test('saveMessage should return Left(Failure) when error occurs', () async {
       // Arrange
-      final failure = StorageFailure('Failed to save message');
+      const failure = StorageFailure('Failed to save message');
       when(() => repository.saveMessage(testMessage))
-          .thenAnswer((_) async => Left(failure));
+          .thenAnswer((_) async => const Left(failure));
 
       // Act
       final result = await repository.saveMessage(testMessage);
@@ -121,9 +121,9 @@ void main() {
 
     test('clearMessage should return Left(Failure) when error occurs', () async {
       // Arrange
-      final failure = StorageFailure('Failed to clear message');
+      const failure = StorageFailure('Failed to clear message');
       when(() => repository.clearMessage())
-          .thenAnswer((_) async => Left(failure));
+          .thenAnswer((_) async => const Left(failure));
 
       // Act
       final result = await repository.clearMessage();

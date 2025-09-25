@@ -6,9 +6,8 @@ import 'package:sign_app/domain/entities/message.dart';
 import 'package:sign_app/domain/repositories/message_repository.dart';
 
 class MessageRepositoryImpl implements MessageRepository {
-  final LocalStorage localStorage;
-
   MessageRepositoryImpl(this.localStorage);
+  final LocalStorage localStorage;
 
   @override
   Future<Either<Failure, Message?>> loadLastMessage() async {

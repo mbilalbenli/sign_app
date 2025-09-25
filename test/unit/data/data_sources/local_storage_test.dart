@@ -20,10 +20,10 @@ void main() {
     const messageKey = 'last_message';
     final testModel = MessageModel(
       text: 'Test Message',
-      fontSize: 24.0,
+      fontSize: 24,
       isFitToScreen: false,
-      foregroundColor: Colors.black.value,
-      backgroundColor: Colors.white.value,
+      foregroundColor: Colors.black.toARGB32(),
+      backgroundColor: Colors.white.toARGB32(),
       alignment: 'center',
     );
 
@@ -69,13 +69,13 @@ void main() {
     group('loadMessage', () {
       test('should load message from SharedPreferences', () async {
         // Arrange
-        const jsonString = '''
+        final jsonString = '''
         {
           "text": "Loaded Message",
-          "fontSize": 30.0,
+          "fontSize": 30,
           "isFitToScreen": false,
-          "foregroundColor": ${Colors.blue.value},
-          "backgroundColor": ${Colors.yellow.value},
+          "foregroundColor": ${Colors.blue.toARGB32()},
+          "backgroundColor": ${Colors.yellow.toARGB32()},
           "alignment": "left"
         }
         ''';
@@ -88,7 +88,7 @@ void main() {
         // Assert
         expect(result, isNotNull);
         expect(result?.text, 'Loaded Message');
-        expect(result?.fontSize, 30.0);
+        expect(result?.fontSize, 30);
         verify(() => mockPrefs.getString(messageKey)).called(1);
       });
 
@@ -149,10 +149,10 @@ void main() {
         // Arrange
         final emojiModel = MessageModel(
           text: 'Hello 👋 World 🌍',
-          fontSize: 24.0,
+          fontSize: 24,
           isFitToScreen: false,
-          foregroundColor: Colors.black.value,
-          backgroundColor: Colors.white.value,
+          foregroundColor: Colors.black.toARGB32(),
+          backgroundColor: Colors.white.toARGB32(),
           alignment: 'center',
         );
 
@@ -175,10 +175,10 @@ void main() {
         // Arrange
         final fitModel = MessageModel(
           text: 'Big Text',
-          fontSize: 100.0,
+          fontSize: 100,
           isFitToScreen: true,
-          foregroundColor: Colors.red.value,
-          backgroundColor: Colors.blue.value,
+          foregroundColor: Colors.red.toARGB32(),
+          backgroundColor: Colors.blue.toARGB32(),
           alignment: 'center',
         );
 

@@ -19,9 +19,9 @@ void main() {
   });
 
   group('LoadMessage Use Case', () {
-    final testMessage = Message(
+    const testMessage = Message(
       text: 'Saved Message',
-      fontSize: 30.0,
+      fontSize: 30,
       isFitToScreen: false,
       foregroundColor: Colors.blue,
       backgroundColor: Colors.yellow,
@@ -31,7 +31,7 @@ void main() {
     test('should load message from repository when called', () async {
       // Arrange
       when(() => mockRepository.loadLastMessage())
-          .thenAnswer((_) async => Right(testMessage));
+          .thenAnswer((_) async => const Right(testMessage));
 
       // Act
       final result = await useCase();
@@ -64,9 +64,9 @@ void main() {
 
     test('should return failure when repository fails', () async {
       // Arrange
-      final failure = StorageFailure('Failed to load');
+      const failure = StorageFailure('Failed to load');
       when(() => mockRepository.loadLastMessage())
-          .thenAnswer((_) async => Left(failure));
+          .thenAnswer((_) async => const Left(failure));
 
       // Act
       final result = await useCase();
@@ -81,9 +81,9 @@ void main() {
 
     test('should handle loading message with emoji', () async {
       // Arrange
-      final emojiMessage = Message(
+      const emojiMessage = Message(
         text: 'Hello 👋 World 🌍',
-        fontSize: 24.0,
+        fontSize: 24,
         isFitToScreen: false,
         foregroundColor: Colors.black,
         backgroundColor: Colors.white,
@@ -91,7 +91,7 @@ void main() {
       );
 
       when(() => mockRepository.loadLastMessage())
-          .thenAnswer((_) async => Right(emojiMessage));
+          .thenAnswer((_) async => const Right(emojiMessage));
 
       // Act
       final result = await useCase();
@@ -109,9 +109,9 @@ void main() {
 
     test('should handle loading message with fit to screen', () async {
       // Arrange
-      final fitMessage = Message(
+      const fitMessage = Message(
         text: 'Big Display',
-        fontSize: 200.0,
+        fontSize: 200,
         isFitToScreen: true,
         foregroundColor: Colors.red,
         backgroundColor: Colors.black,
@@ -119,7 +119,7 @@ void main() {
       );
 
       when(() => mockRepository.loadLastMessage())
-          .thenAnswer((_) async => Right(fitMessage));
+          .thenAnswer((_) async => const Right(fitMessage));
 
       // Act
       final result = await useCase();
@@ -130,7 +130,7 @@ void main() {
         (failure) => fail('Should not return failure'),
         (message) {
           expect(message?.isFitToScreen, true);
-          expect(message?.fontSize, 200.0);
+          expect(message?.fontSize, 200);
         },
       );
     });

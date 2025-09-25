@@ -6,9 +6,9 @@ part 'user_preferences.freezed.dart';
 @freezed
 class UserPreferences with _$UserPreferences {
   const factory UserPreferences({
+    required int appLaunchCount,
     Message? lastMessage,
     DateTime? lastUsedTimestamp,
-    required int appLaunchCount,
   }) = _UserPreferences;
 
   const UserPreferences._();

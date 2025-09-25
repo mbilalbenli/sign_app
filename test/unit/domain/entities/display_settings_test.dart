@@ -6,7 +6,7 @@ void main() {
   group('DisplaySettings Entity', () {
     test('should create DisplaySettings with default values', () {
       // Arrange & Act
-      final settings = DisplaySettings(
+      const settings = DisplaySettings(
         previousBrightness: 0.5,
         currentOrientation: DeviceOrientation.portraitUp,
         isWakeLockEnabled: false,
@@ -22,7 +22,7 @@ void main() {
 
     test('should create DisplaySettings for active display mode', () {
       // Arrange & Act
-      final settings = DisplaySettings(
+      const settings = DisplaySettings(
         previousBrightness: 0.7,
         currentOrientation: DeviceOrientation.landscapeLeft,
         isWakeLockEnabled: true,
@@ -38,15 +38,15 @@ void main() {
 
     test('should clamp brightness values between 0.0 and 1.0', () {
       // Arrange & Act
-      final settings = DisplaySettings(
-        previousBrightness: 0.0, // Minimum
+      const settings = DisplaySettings(
+        previousBrightness: 0, // Minimum
         currentOrientation: DeviceOrientation.portraitUp,
         isWakeLockEnabled: false,
         isImmersiveMode: false,
       );
 
-      final maxSettings = DisplaySettings(
-        previousBrightness: 1.0, // Maximum
+      const maxSettings = DisplaySettings(
+        previousBrightness: 1, // Maximum
         currentOrientation: DeviceOrientation.portraitUp,
         isWakeLockEnabled: false,
         isImmersiveMode: false,
@@ -59,21 +59,21 @@ void main() {
 
     test('should support equality comparison', () {
       // Arrange
-      final settings1 = DisplaySettings(
+      const settings1 = DisplaySettings(
         previousBrightness: 0.5,
         currentOrientation: DeviceOrientation.portraitUp,
         isWakeLockEnabled: true,
         isImmersiveMode: true,
       );
 
-      final settings2 = DisplaySettings(
+      const settings2 = DisplaySettings(
         previousBrightness: 0.5,
         currentOrientation: DeviceOrientation.portraitUp,
         isWakeLockEnabled: true,
         isImmersiveMode: true,
       );
 
-      final settings3 = DisplaySettings(
+      const settings3 = DisplaySettings(
         previousBrightness: 0.8,
         currentOrientation: DeviceOrientation.portraitUp,
         isWakeLockEnabled: true,
@@ -87,7 +87,7 @@ void main() {
 
     test('should create copy with updated values', () {
       // Arrange
-      final original = DisplaySettings(
+      const original = DisplaySettings(
         previousBrightness: 0.5,
         currentOrientation: DeviceOrientation.portraitUp,
         isWakeLockEnabled: false,
@@ -109,14 +109,14 @@ void main() {
 
     test('should handle different orientation states', () {
       // Arrange & Act
-      final portrait = DisplaySettings(
+      const portrait = DisplaySettings(
         previousBrightness: 0.5,
         currentOrientation: DeviceOrientation.portraitUp,
         isWakeLockEnabled: false,
         isImmersiveMode: false,
       );
 
-      final landscape = DisplaySettings(
+      const landscape = DisplaySettings(
         previousBrightness: 0.5,
         currentOrientation: DeviceOrientation.landscapeLeft,
         isWakeLockEnabled: false,
